@@ -1,0 +1,388 @@
+@font-face {
+  font-family: "Noto Naskh Arabic";
+  src: url("fonts/NotoNaskhArabic-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Naskh Arabic";
+  src: url("fonts/NotoNaskhArabic-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f1f4f7;
+  color: #263343;
+  font-family: "Noto Naskh Arabic", "Traditional Arabic", serif;
+  line-height: 1.75;
+  font-size: 18px;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px max(5vw, 24px);
+  background: #fff;
+  border-bottom: 1px solid #dce3eb;
+}
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-weight: bold;
+}
+.logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #284e66;
+  color: white;
+  font-size: 24px;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  border-radius: 9px;
+  background: #28546c;
+  color: white;
+  padding: 12px 22px;
+  font-weight: bold;
+}
+button:hover {
+  background: #1c3f54;
+}
+button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+.secondary {
+  background: #e6edf2;
+  color: #284e66;
+}
+.secondary:hover {
+  background: #d8e3ea;
+}
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 50px 24px;
+}
+.tag {
+  display: inline-block;
+  background: #e2ebef;
+  color: #35576a;
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 14px;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.3fr 0.8fr;
+  gap: 32px;
+  align-items: start;
+}
+h1 {
+  font-size: clamp(26px, 3.5vw, 42px);
+  line-height: 1.5;
+  margin: 15px 0;
+}
+h2 {
+  margin-top: 0;
+  font-size: 25px;
+}
+p {
+  color: #526375;
+}
+.card {
+  padding: 25px;
+  background: #fff;
+  border: 1px solid #dce3eb;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px #243b5210;
+}
+.muted {
+  font-size: 14px;
+  color: #607080;
+}
+.steps {
+  display: grid;
+  gap: 12px;
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #e6ebef;
+  padding: 8px 0;
+}
+.step:last-child {
+  border: 0;
+}
+.num {
+  width: 30px;
+  height: 30px;
+  background: #e8eff4;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #28546c;
+}
+.notice {
+  border-right: 4px solid #9e7e40;
+  background: #fcf8ef;
+  padding: 14px;
+  border-radius: 8px;
+  color: #665529;
+  margin: 15px 0;
+}
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+.progress {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 22px;
+}
+.progress span {
+  height: 5px;
+  background: #d5e0e7;
+  flex: 1;
+  border-radius: 8px;
+}
+.progress .on {
+  background: #28546c;
+}
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+}
+input:not([type="checkbox"]),
+select,
+textarea {
+  display: block;
+  width: 100%;
+  font: inherit;
+  padding: 11px;
+  margin: 6px 0;
+  border: 1px solid #bfcdd7;
+  border-radius: 8px;
+  background: white;
+  color: #263343;
+}
+input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  vertical-align: middle;
+  margin-left: 8px;
+}
+.check {
+  font-weight: normal;
+}
+#testZone {
+  height: 160px;
+  border: 2px dashed #8ca8b9;
+  background: #eaf1f5;
+  display: grid;
+  place-items: center;
+  margin-top: 18px;
+  border-radius: 12px;
+}
+.status {
+  min-height: 30px;
+  font-size: 15px;
+  color: #35576a;
+}
+.error {
+  color: #b12424;
+}
+footer {
+  text-align: center;
+  padding: 28px;
+  color: #687989;
+  font-size: 14px;
+}
+.experiment {
+  position: fixed;
+  inset: 0;
+  background: #4a4a4a;
+  color: #fff;
+  z-index: 50;
+  direction: ltr;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+}
+.arena {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(100vw, 150vh);
+  height: 100vh;
+}
+.choice,
+.start {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 1px solid #b0b0b0;
+  border-radius: 6px;
+  background: #666;
+  color: #fff;
+  font-family: "Noto Naskh Arabic", serif;
+  font-weight: normal;
+  font-size: 3.4vh;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  height: 12vh;
+  width: 25vh;
+}
+.choice:hover,
+.start:hover {
+  background: #666;
+}
+.left {
+  left: calc(50% - 50vh);
+  top: 10%;
+}
+.right {
+  left: calc(50% + 50vh);
+  top: 10%;
+}
+.start {
+  left: 50%;
+  top: 90%;
+  height: 10vh;
+  width: 20vh;
+}
+.word {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font:
+    5vh "Noto Naskh Arabic",
+    serif;
+  direction: rtl;
+}
+.hud {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  font:
+    14px "Noto Naskh Arabic",
+    serif;
+  color: #d0d0d0;
+}
+.exit {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: transparent;
+  color: #ddd;
+  font-size: 14px;
+  padding: 8px;
+}
+.exit:hover {
+  background: transparent;
+}
+.hidden {
+  display: none !important;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+}
+th,
+td {
+  text-align: right;
+  border-bottom: 1px solid #dce3eb;
+  padding: 10px;
+  white-space: nowrap;
+}
+.scroll {
+  overflow: auto;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.stat {
+  font-size: 34px;
+  font-weight: bold;
+  color: #28546c;
+}
+.small {
+  font-size: 13px;
+}
+@media (max-width: 750px) {
+  .hero,
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  main {
+    padding-top: 25px;
+  }
+  header {
+    padding: 12px;
+  }
+  .brand {
+    font-size: 14px;
+  }
+  .card {
+    padding: 18px;
+  }
+}
+
+.duration .stat {
+  font-size: 36px;
+  line-height: 1.5;
+}
+.duration p {
+  margin: 12px 0;
+}
+
+.question {
+  margin: 18px 0;
+  padding: 16px 20px;
+  border: 1px solid #dce3eb;
+  border-radius: 10px;
+}
+.question legend {
+  font-weight: 700;
+  padding: 0 8px;
+  line-height: 1.8;
+}
+.answer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  font-weight: 400;
+}
+.answer input[type="radio"] {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  accent-color: #28546c;
+  flex-shrink: 0;
+}
+.question[hidden] {
+  display: none;
+}
